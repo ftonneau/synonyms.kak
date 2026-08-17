@@ -81,7 +81,8 @@ synonyms-call-menu %{
         file=$kak_opt_synonyms_file
         [ ! "$file" ] && printf %s\\n 'echo thesaurus not set' && exit
         #
-        entries=$(grep -i -n "^$word|" "$file" 2>/dev/null)
+        escaped_word=$(printf '%s' "$word" | sed 's/[]\[\.*^$(){}?+|\\]/\\&/g')
+        entries=$(grep -i -n "^${escaped_word}|" "$file" 2>/dev/null)
         [ ! "$entries" ] && exit
         #
         if [ "$mode" = insert ]; then
@@ -92,7 +93,7 @@ synonyms-call-menu %{
             printf %s\\n echo
         fi
         #
-        printf %s 'menu -- '
+        printf %s 'menu '
         printf %s\\n "$entries" | while read entry; do
             head=${entry%%:*}
             count=${entry##*|}
