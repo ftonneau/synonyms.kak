@@ -93,6 +93,19 @@ Copy the `synonyms.kak` script somewhere in your autoload directory tree:
 
 `$HOME/.config/kak/autoload/...`
 
+### Optional kakrc hook
+
+Leaves `Insert` mode, then runs the command. The menu now opens instead of being typed verbatim.
+
+```
+hook global WinCreate .* %{
+  # set the thesaurus of your choice
+  synonyms-set-thesaurus th_en_GB_v2
+  # mapping avoids InsertKey argument injection
+  map window insert <a-n> '<esc>:synonyms-call-menu insert<ret>'
+}
+```
+
 ### Installing thesauri
 
 First, create a `synonyms` subdirectory of `$HOME/.config/kak/`:
